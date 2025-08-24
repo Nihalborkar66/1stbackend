@@ -13,7 +13,7 @@ const userZod=z.object({
     name:z.string(),
     username:z.string(),
     password:z.string(),
-    email:z.string().email()
+    email:z.string()
 })
 
 ////////////////
