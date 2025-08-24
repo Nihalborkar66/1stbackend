@@ -1,6 +1,6 @@
 const{Router} =require ("express")
 const userRouter= Router();
-const{UserSchema}=require("../db/db")
+const{UserSchema,PurchaseSchema}=require("../db/db")
 const {z}=require("zod")
 const jwt=require("jsonwebtoken");
 const jwt_user=process.env.JWT_USER;
@@ -74,9 +74,13 @@ userRouter.post("/signin",async function(req,res){
 
 })
 
-userRouter.get("/purchase",auth, (req, res) => {
+userRouter.get("/purchase",auth, async function (req, res){
+    const userId=req.userId;
+    const purches= await PurchaseSchema.find({
+        userId
+    })
   res.json({
-        message:"/user/purchase"
+       purches
     })
 })
 
